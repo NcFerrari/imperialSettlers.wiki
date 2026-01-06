@@ -13,9 +13,12 @@ Backend#
 * JMPS
 * Maven
 * Spring Boot 4.0.0
+* Spring Boot web 4.0.0
+* Spring 
 * MapStruct
 * Jackson
 * Unit Test Jupiter 5
 * JaCoCo
 * Lombok
 * SLF4J
+* Swagger

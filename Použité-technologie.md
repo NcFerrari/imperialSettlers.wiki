@@ -14,7 +14,7 @@ Backend#
 * Maven
 * Spring Boot 4.0.0
 * Spring Boot web 4.0.0
-* Spring 
+* Spring web build
 * MapStruct
 * Jackson
 * Unit Test Jupiter 5
@@ -22,3 +22,4 @@ Backend#
 * Lombok
 * SLF4J
 * Swagger
+* RESTFUL API

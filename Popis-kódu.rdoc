@@ -38,34 +38,33 @@ Plugin pro tento modul nepoužívám přes ideu, ale přes maven
     </dependency>
 Veškeré Spring dependence:
     <spring.version>4.0.0</spring.version>
-Základní spring boot dependence (díky ní běží spring boot)
+Minimální agregát základních Spring Boot knihoven, který přináší Spring Core / Context, autoconfiguration infrastrukturu a logování (Slf4j + logback). Používá se pro ne-webové aplikace nebo jako základ, pokud zrovna nevíme, co přesně budeme potřebovat. Tento základ obsahují i jiné dependence, kupříkladu spring-boot-starter-web. Pokud máme tedy v projektu třeba zmíněný spring-boot-starter-web, tak je dependence spring-boot-starter zbytečná (redundantní, protože ji už obsahuje spring-boot-starter-web)
     <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter</artifactId>
         <version>${spring.version}</version>
     </dependency>
-Potřebná dependence pro rest api controller
+Tato dependence poskytuje: Spring MVC, embedded servlet container (Tomcat), JSON serializaci (Jackson), HTTP request infrastrukturu, validaci a message converters. Zkrátka poskytuje kompletní webový stack pro REST API založené na Spring MVC + obsahuje aplikační server (tomcat).
     <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-web</artifactId>
         <version>${spring.version}</version>
     </dependency>
-Následující dependence je k dispozici pro swagger (není třeba žádná konfigurace, prostě potom začne platit
-url: adresa:port/swagger-ui/index.html)
+Následující dependence introspektuje Spring MVC controllery, generuje OpenAPI 3 specifikaci (/v3/api-docs) a poskytuje Swagger UI nad touto specifikací. Díky ní tedy máme k dispozici Swagger (na url: adresa:port/swagger-ui/index.html)
     <swagger.version>3.0.1</swagger.version>
     <dependency>
         <groupId>org.springdoc</groupId>
         <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
         <version>${swagger.version}</version>
     </dependency>
-Testovací dependence, která přináší mio klasických junit anotací i mockito framework
+Testovací dependence, která přináší celý testovací ekosystém Spring Bootu. Obsahuje: JUnit Jupiter, Mockito, AssertJ, Spring TestContext Framework, a nástroje pro: integrační testy, context loading, slide testy (@WebMvcTest, @DataJpaTest)
     <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-test</artifactId>
         <version>${spring.version}</version>
         <scope>test</scope>
     </dependency>
-Testovací dependence, díky které můžeme testovat controller
+Dependence, která poskytuje TestRestTemplate a RestTestClient. Tím umožňuje testovat aplikaci přes HTTP (typicky při běžícím embedded serveru). Používá se pro integrační testy a end-to-end testy REST API
     <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-resttestclient</artifactId>

@@ -2,6 +2,8 @@
 
 == Backend - popis použitých dependencí a pluginů
 
+=== dependence od předka
+
 V prvé řadě se globálně (v parent pom) používá lombok napříč všemi muduly.
 
     <lombok.version>1.18.42</lombok.version>
@@ -29,3 +31,4 @@ Plugin pro tento modul nepoužívám přes ideu, ale přes maven
         </configuration>
     </plugin>
 
+=== vlastní dependence

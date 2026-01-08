@@ -4,17 +4,13 @@
 
 V prvé řadě se globálně (v parent pom) používá lombok napříč všemi muduly.
 
-<code>
     <lombok.version>1.18.42</lombok.version>
-</code>
 
-<code>
     <dependency>
         <groupId>org.projectlombok</groupId>
         <artifactId>lombok</artifactId>
         <version>${lombok.version}</version>
     </dependency>
-</code
 
 Plugin pro tento modul nepoužívám přes ideu, ale přes maven
 

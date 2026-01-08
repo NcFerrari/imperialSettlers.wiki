@@ -44,6 +44,12 @@ Minimální agregát základních Spring Boot knihoven, který přináší Sprin
         <artifactId>spring-boot-starter</artifactId>
         <version>${spring.version}</version>
     </dependency>
+Jednak tato dependence (už podle názvu) přináší JSON serializaci a deserializaci (obsahuje Jackson), ale hlavně stejně jako předešlá dependence, tak je v podstatě zbytečná, protože ji obsahuje spring-boot-starter-web dependence. Takže je zde uvedena jen kvůli vývoji (než byla aplikována spring-boot-starter-web dependence, tak byla potřeba, ale nyní může být klidně smazána)
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-json</artifactId>
+        <version>${spring.version}</version>
+    </dependency>
 Tato dependence poskytuje: Spring MVC, embedded servlet container (Tomcat), JSON serializaci (Jackson), HTTP request infrastrukturu, validaci a message converters. Zkrátka poskytuje kompletní webový stack pro REST API založené na Spring MVC + obsahuje aplikační server (tomcat).
     <dependency>
         <groupId>org.springframework.boot</groupId>

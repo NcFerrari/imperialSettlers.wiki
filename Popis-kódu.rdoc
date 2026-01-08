@@ -5,17 +5,13 @@
 === dependence od předka
 
 V prvé řadě se globálně (v parent pom) používá lombok napříč všemi muduly.
-
     <lombok.version>1.18.42</lombok.version>
-
     <dependency>
         <groupId>org.projectlombok</groupId>
         <artifactId>lombok</artifactId>
         <version>${lombok.version}</version>
     </dependency>
-
 Plugin pro tento modul nepoužívám přes ideu, ale přes maven
-
     <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
@@ -30,15 +26,49 @@ Plugin pro tento modul nepoužívám přes ideu, ale přes maven
             </annotationProcessorPaths>
         </configuration>
     </plugin>
-
 === vlastní dependence
 2 dependence na moduly v projektu (verzi produktů automaticky zvyšuje vždy každá pipelina daného modulu)
     <dependency>
         <groupId>cz.games.lp</groupId>
         <artifactId>game-core</artifactId>
     </dependency>
-
     <dependency>
         <groupId>cz.games.lp</groupId>
         <artifactId>common</artifactId>
+    </dependency>
+Veškeré Spring dependence:
+    <spring.version>4.0.0</spring.version>
+Základní spring boot dependence (díky ní běží spring boot)
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter</artifactId>
+        <version>${spring.version}</version>
+    </dependency>
+Potřebná dependence pro rest api controller
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-web</artifactId>
+        <version>${spring.version}</version>
+    </dependency>
+Následující dependence je k dispozici pro swagger (není třeba žádná konfigurace, prostě potom začne platit
+url: adresa:port/swagger-ui/index.html)
+    <swagger.version>3.0.1</swagger.version>
+    <dependency>
+        <groupId>org.springdoc</groupId>
+        <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+        <version>${swagger.version}</version>
+    </dependency>
+Testovací dependence, která přináší mio klasických junit anotací i mockito framework
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-test</artifactId>
+        <version>${spring.version}</version>
+        <scope>test</scope>
+    </dependency>
+Testovací dependence, díky které můžeme testovat controller
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-resttestclient</artifactId>
+        <version>${spring.version}</version>
+        <scope>test</scope>
     </dependency>

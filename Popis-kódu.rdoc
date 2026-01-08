@@ -1,8 +1,9 @@
-# Veškeré info a poznámky ke kódu
+= Veškeré info a poznámky ke kódu
 
-## Backend - popis použitých dependencí a pluginů
+== Backend - popis použitých dependencí a pluginů
 
 V prvé řadě se globálně (v parent pom) používá lombok napříč všemi muduly.
+
 <code>
     <lombok.version>1.18.42</lombok.version>
 </code>

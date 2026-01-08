@@ -155,7 +155,12 @@ Tento plugin se spouští při kompilaci, ne při buildu. Díky tomu tedy může
             </execution>
         </executions>
     </plugin>
-((*spring boot maven plugin*))
+((*spring boot maven plugin*)) Slouží k vytvoření spustitelného Spring Boot JAR (včetně aplikačního (embedded) serveru (Tomcat)).
+Co udělá díky tomu cílu repackage:
+* vezme běžný JAR bez dependencí a vloží do něj všechny runtime závislosti
+* upraví manifest (umožní spustit JAR přes java -jar)
+* nahrazuje tedy maven-assembyl-plugin
+spouští se příkazem mvn package (čili i mvn install jej spouští)
     <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>

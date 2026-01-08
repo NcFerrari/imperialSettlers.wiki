@@ -77,3 +77,93 @@ Dependence, která poskytuje TestRestTemplate a RestTestClient. Tím umožňuje 
         <version>${spring.version}</version>
         <scope>test</scope>
     </dependency>
+=== pluginy
+((*maven assemby plugin*)) slouží k sestavování fat jar (jar se všemi závislostmi). Konfigurace jar-with-dependencies znamená, že se všechny závislosti vloží do tohoto jarka (všechna jarka do jarka). Manifest je důležitý, protože obsahuje Main-class, díky kterému umožníme aplikaci spouštět.
+Díky tomuto pluginu prostě získáme obyčejné jarko a všechny jeho závislosti s tím, že jej můžeme pomocí příkazu [java -jar název.jar] spustit z konzole, dockeru nebo v systému i dvojklikem.
+DŮLEŽITÉ!! Pokud máme Spring Boot maven plugin s mechanismem repackage, tak je tohle zbytečné, protože spring boot vygeneruje vlastní jarko, ale i s tomcatem. Tohle neumožní žádné rest api.
+    <plugin>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.6.0</version>
+        <configuration>
+            <descriptorRefs>
+                <descriptorRef>jar-with-dependencies</descriptorRef>
+            </descriptorRefs>
+            <archive>
+                <manifest>
+                    <mainClass>cz.games.lp.backend.Manager</mainClass>
+                </manifest>
+            </archive>
+        </configuration>
+        <executions>
+            <execution>
+                <id>make-assembly</id>
+                <phase>package</phase>
+                <goals>
+                    <goal>single</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
+((*maven compile plugin*)) je velmi důležitý plugin, který kompiluje Java kód do bytecode. Díky konfiguraci uvnitř tohoto pluginu můžeme implementovat více pluginů, které používají nějakou anotaci (v tomto případě Lombok a MapStruct).
+Tento plugin se spouští při kompilaci, ne při buildu. Díky tomu tedy můžeme mít nějaké implementační třídy/metody, které sice my nenapíšeme, ale díky anotacím nám je maven vygeneruje do target složky (všimněte si, jak vypadají třídy v target složce, které mají lombok anotaci nebo že vzniknou implementační třídy na základě mapStruct anotací)
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+            <annotationProcessorPaths>
+                <path>
+                    <groupId>org.projectlombok</groupId>
+                    <artifactId>lombok</artifactId>
+                    <version>${lombok.version}</version>
+                </path>
+                <path>
+                    <groupId>org.mapstruct</groupId>
+                    <artifactId>mapstruct-processor</artifactId>
+                    <version>${mapstruct.version}</version>
+                </path>
+            </annotationProcessorPaths>
+        </configuration>
+    </plugin>
+((*maven surefire plugin*)) základní plugin pro testování – nezbytný, pokud nechceme spouštět testy ručně. Spring Boot starter-test ho typicky využívá, takže je standardní součástí projektu.
+    <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.1.2</version>
+        <configuration>
+            <includes>
+                <include>**/*Test.java</include>
+            </includes>
+        </configuration>
+    </plugin>
+((*jacoco maven plugin*)) slouží pro pokrytí kódu testy (JAva COde COverage). Generuje report (html/pdf) s procentuálním pokrytím testy napříč modulu). Spouští se vždy, když proběhne maven test příkaz (čili i třeba u mvn install). Je to metrický plugin, který jen porovná na kolik procent máme pokrytí unit testami. Je to v podstatě jednoduché - zanalyzuje, které řádky kódu proběhnou, když se spustí unit testy.
+    <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.14</version>
+        <executions>
+            <execution>
+                <goals>
+                    <goal>prepare-agent</goal>
+                </goals>
+            </execution>
+            <execution>
+                <id>report</id>
+                <phase>test</phase>
+                <goals>
+                    <goal>report</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>
+((*spring boot maven plugin*))
+    <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <executions>
+            <execution>
+                <goals>
+                    <goal>repackage</goal>
+                </goals>
+            </execution>
+        </executions>
+    </plugin>

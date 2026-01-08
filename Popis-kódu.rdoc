@@ -32,3 +32,13 @@ Plugin pro tento modul nepoužívám přes ideu, ale přes maven
     </plugin>
 
 === vlastní dependence
+2 dependence na moduly v projektu (verzi produktů automaticky zvyšuje vždy každá pipelina daného modulu)
+    <dependency>
+        <groupId>cz.games.lp</groupId>
+        <artifactId>game-core</artifactId>
+    </dependency>
+
+    <dependency>
+        <groupId>cz.games.lp</groupId>
+        <artifactId>common</artifactId>
+    </dependency>
